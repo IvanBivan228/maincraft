@@ -1,0 +1,28 @@
+name: Build Craftputer
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+
+      - name: Build firmware
+        run: pio run -e cardputer
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: craftputer-firmware
+          path: |
+            .pio/build/cardputer/firmware.bin
+            .pio/build/cardputer/bootloader.bin
+            .pio/build/cardputer/partitions.bin
